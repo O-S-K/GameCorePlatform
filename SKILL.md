@@ -1,7 +1,8 @@
 # GameCore Platform: skill notes
 
 Package `com.gamecore.platform` (namespace `GameCore.Platforms`). Requires the framework. Steam code is in `Adapters/Steam`, compiled only with
-Steamworks.NET. Google Play Games is in `Adapters/GooglePlay`, compiled on Android with `GAMECORE_GOOGLE_PLAY` and Google's plugin 2.x.
+Steamworks.NET. Google Play Games is in `Adapters/GooglePlay`, compiled on Android with `GAMECORE_GOOGLE_PLAY` and Google's plugin 2.x. Game Center is in
+`Adapters/GameCenter`: logic in `GameCenterPlatform.cs` (testable everywhere), GameKit calls in `Plugins/iOS/GameCoreGameKit.mm`.
 
 - Service: `Core.Get<IPlatformService>()`. Installer: `PlatformModuleInstaller` / `PlatformInstallerBehaviour`.
 - Never call Steamworks or PlayGamesPlatform from game code. Calls are safe everywhere; without a store they are local.

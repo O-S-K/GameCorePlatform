@@ -234,7 +234,7 @@ namespace GameCore.Platforms.GooglePlay.Tests
             Assert.AreEqual(new byte[] { 1, 2 }, read.Data);
             Assert.IsFalse(read.LostUpload);
             Assert.AreEqual(CloudReadStatus.Missing, Get(p.ReadCloudAsync("slot_1.player", default)).Status, "Another save.");
-            Assert.AreNotEqual(GooglePlayPlatform.FileName("a/b"), GooglePlayPlatform.FileName("a~2Fb"));
+            Assert.AreNotEqual(ProviderTools.FileName("a/b"), ProviderTools.FileName("a~2Fb"));
         }
 
         [Test]

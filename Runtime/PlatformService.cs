@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using GameCore.Abstractions;
 using GameCore.Kernel;
 using UnityEngine;
+using static GameCore.Platforms.ProviderTools;
 
 namespace GameCore.Platforms
 {
@@ -273,12 +273,6 @@ namespace GameCore.Platforms
             if (hash == null) state.Hashes.Remove(stateKey);
             else state.Hashes[stateKey] = hash;
             _storage.Save(SyncKey, state);
-        }
-
-        private static string Hash(byte[] data)
-        {
-            using var sha = SHA256.Create();
-            return Convert.ToBase64String(sha.ComputeHash(data));
         }
 
         public void Dispose()

@@ -4,7 +4,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using GameCore.Kernel;
@@ -12,6 +11,7 @@ using GooglePlayGames;
 using GooglePlayGames.BasicApi;
 using GooglePlayGames.BasicApi.SavedGame;
 using UnityEngine;
+using static GameCore.Platforms.ProviderTools;
 
 [assembly: UnityEngine.Scripting.AlwaysLinkAssembly] // nothing references this assembly, it registers itself
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("GameCore.Platform.GooglePlay.Tests")]
@@ -22,8 +22,6 @@ namespace GameCore.Platforms.GooglePlay
     internal sealed class GooglePlayPlatform : IPlatformProvider
     {
         private const int MaxScores = 25; // shortcut: one page, the most Google returns at once; use LoadMoreScores for longer lists
-
-        private static readonly TimeSpan s_Timeout = TimeSpan.FromSeconds(15);
 
         private readonly Dictionary<string, string> _ids = new();
         private readonly HashSet<string> _unlocked = new();
@@ -202,28 +200,6 @@ namespace GameCore.Platforms.GooglePlay
                     else done((SavedGameRequestStatus.InternalError, null));
                 },
                 (s, save) => done((s, save))), ct);
-
-        /// <summary>Google allows letters, digits and -._~ only. Everything else becomes ~ and its hex code, so names stay different.</summary>
-        internal static string FileName(string name)
-        {
-            var file = new StringBuilder(name.Length);
-            foreach (byte b in Encoding.UTF8.GetBytes(name))
-            {
-                char c = (char)b;
-                if (c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '-' or '.' or '_') file.Append(c);
-                else file.Append('~').Append(b.ToString("X2"));
-            }
-            return file.ToString();
-        }
-
-        /// <summary>The plugin answers through callbacks, on the main thread. It may never answer, or twice.</summary>
-        private static async UniTask<T> CallAsync<T>(Action<Action<T>> call, CancellationToken ct, bool waitsForPlayer = false)
-        {
-            var done = new UniTaskCompletionSource<T>();
-            call(result => done.TrySetResult(result));
-            var answer = done.Task.AttachExternalCancellation(ct);
-            return await (waitsForPlayer ? answer : answer.Timeout(s_Timeout, DelayType.Realtime));
-        }
     }
 }
 #endif

@@ -5,11 +5,12 @@ Achievements, leaderboards, cloud saves and the store overlay behind one interfa
 - **Steam adapter**, compiled when [Steamworks.NET](https://github.com/rlabrecque/Steamworks.NET) is installed.
 - **Google Play Games adapter** for Android, compiled when [Google's plugin](https://github.com/playgameservices/play-games-plugin-for-unity)
   version 2 is installed.
-- **Local fallback** in the Editor, on iOS, without a store and until the player is signed in: the same calls work, achievements and best
+- **Game Center adapter** for iOS 14 and newer, with cloud saves in the player's iCloud. Nothing else to install.
+- **Local fallback** in the Editor, without a store and until the player is signed in: the same calls work, achievements and best
   scores stay on the device, and the achievements are given to the store as soon as it runs. Best scores are not.
 - **Cloud saves that do not lose progress**: it remembers what was last synchronized, so it can tell an old copy from a real conflict.
 
-Game Center, Epic, GOG and consoles have no adapter yet; implement `IPlatformProvider` for them.
+Epic, GOG and consoles have no adapter yet; implement `IPlatformProvider` for them.
 
 ## Install
 
@@ -40,16 +41,28 @@ fix it. In Play Mode it can unlock an achievement and send a score.
 4. Google makes up its own ids (`CgkI...`). In **Platform Settings > Google Play Ids**, connect them to the ids your game uses.
 5. Add **GameCore/Platform Installer** as above. With *Minify* on, also add the plugin's `Proguard/games.txt` to your ProGuard file.
 
-Google signs the player in by itself when the game starts, which takes a moment. Scores and cloud saves wait for it. If it did not work, show a
+### Game Center
+
+1. In App Store Connect, turn on Game Center for the app and add the achievements and leaderboards, with the ids your game uses.
+2. Turn on **Use Game Center** in the Platform Settings, and add **GameCore/Platform Installer** as above.
+3. In the Xcode project (target *Unity-iPhone*, *Signing & Capabilities*), add **Game Center**. For cloud saves also add **iCloud**, tick
+   *iCloud Documents* and choose a container. Do this again when Unity makes a new Xcode project instead of appending to the old one.
+
+Cloud saves also need the player to have iCloud Drive on; otherwise syncing returns `Unavailable`. After the player has refused to sign in, iOS may
+not show its screen again: `SignInAsync` then returns false, and they have to sign in to Game Center in the Settings app.
+
+### Signing in on mobile
+
+Google and Apple sign the player in when the game starts, which takes a moment. Scores and cloud saves wait for it. If it did not work, show a
 button:
 
 ```csharp
 signInButton.SetActive(!platform.IsSignedIn);            // again on PlatformSignedInEvent
-bool ok = await platform.SignInAsync();                  // opens Google's screen
+bool ok = await platform.SignInAsync();                  // opens the store's screen
 ```
 
-After a late sign-in (`PlatformSignedInEvent`), call `SyncSaveAsync` again. Leaderboards return at most 25 rows, and the first request for
-friends' scores asks the player for permission. It only runs on a device: the Editor stays local.
+After a late sign-in (`PlatformSignedInEvent`), call `SyncSaveAsync` again. Google returns at most 25 leaderboard rows, and asks the player for
+permission at the first request for friends' scores. Both only run on a device: the Editor stays local.
 
 ## Use
 
@@ -81,7 +94,7 @@ var save = Core.Storage.Load<SaveData>("player");
 | Only this computer | `Uploaded` |
 | Only the cloud | `Downloaded`: load the save again |
 | Both, or first sync with two different saves | your callback decides; without one, `Conflict` and nothing changes |
-| Two devices uploaded while offline (Google) | your callback decides, as above |
+| Two devices uploaded while offline (Google, Game Center) | your callback decides, as above |
 | An error on either side | `Failed`, nothing is replaced |
 
 To let the player start over, save a new empty save instead of deleting the file: a missing save is downloaded again.
