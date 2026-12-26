@@ -1,0 +1,14 @@
+{
+  "name": "GameCore.Platform.Editor",
+  "rootNamespace": "GameCore.Platforms.Editor",
+  "references": ["GameCore.Platform", "GameCore.Core", "GameCore.Editor", "UniTask"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

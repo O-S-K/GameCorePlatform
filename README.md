@@ -19,6 +19,9 @@ Needs GameCoreFramework and UniTask.
 "com.gamecore.platform": "https://github.com/O-S-K/GameCorePlatform.git"
 ```
 
+The Platform Settings asset (also in the GameCore Hub, *Packages > Platform*) shows what Steam and Google Play Games still need, with a button to
+fix it. In Play Mode it can unlock an achievement and send a score.
+
 ### Steam
 
 ```json

@@ -1,7 +1,7 @@
 {
   "name": "GameCore.Platform.Tests",
   "rootNamespace": "GameCore.Platforms.Tests",
-  "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "GameCore.Platform", "GameCore.Core", "GameCore.Modules", "UniTask"],
+  "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "GameCore.Platform", "GameCore.Platform.Editor", "GameCore.Core", "GameCore.Modules", "UniTask"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
