@@ -1,0 +1,12 @@
+{
+  "name": "com.gamecore.platform",
+  "version": "0.1.0",
+  "displayName": "GameCore Platform",
+  "description": "Achievements, leaderboards, cloud saves with conflict handling and the store overlay behind one interface. Includes adapters for Steam (needs Steamworks.NET) and Google Play Games (needs Google's plugin), and a local fallback so the same game code runs in the Editor and without a store.",
+  "unity": "2022.3",
+  "author": { "name": "O-S-K" },
+  "license": "MIT",
+  "dependencies": {
+    "com.gamecore.framework": "0.9.0"
+  }
+}

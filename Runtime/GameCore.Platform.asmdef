@@ -1,0 +1,14 @@
+{
+  "name": "GameCore.Platform",
+  "rootNamespace": "GameCore.Platforms",
+  "references": ["GameCore.Core", "UniTask"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

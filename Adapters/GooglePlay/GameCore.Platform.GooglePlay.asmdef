@@ -1,0 +1,16 @@
+{
+  "name": "GameCore.Platform.GooglePlay",
+  "rootNamespace": "GameCore.Platforms.GooglePlay",
+  "references": ["GameCore.Platform", "GameCore.Core", "UniTask", "Google.Play.Games"],
+  "includePlatforms": ["Android", "Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": ["GAMECORE_GOOGLE_PLAY"],
+  "versionDefines": [
+    { "name": "com.google.play.games", "expression": "[2.0.0,10.0.0)", "define": "GAMECORE_GOOGLE_PLAY" }
+  ],
+  "noEngineReferences": false
+}

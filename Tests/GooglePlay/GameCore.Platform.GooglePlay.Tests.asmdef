@@ -1,0 +1,16 @@
+{
+  "name": "GameCore.Platform.GooglePlay.Tests",
+  "rootNamespace": "GameCore.Platforms.GooglePlay.Tests",
+  "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "GameCore.Platform", "GameCore.Platform.GooglePlay", "GameCore.Core", "UniTask", "Google.Play.Games"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS", "GAMECORE_GOOGLE_PLAY"],
+  "versionDefines": [
+    { "name": "com.google.play.games", "expression": "[2.0.0,10.0.0)", "define": "GAMECORE_GOOGLE_PLAY" }
+  ],
+  "noEngineReferences": false
+}

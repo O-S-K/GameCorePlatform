@@ -1,0 +1,16 @@
+{
+  "name": "GameCore.Platform.Steam",
+  "rootNamespace": "GameCore.Platforms.Steam",
+  "references": ["GameCore.Platform", "GameCore.Core", "UniTask", "com.rlabrecque.steamworks.net"],
+  "includePlatforms": ["Editor", "LinuxStandalone64", "macOSStandalone", "WindowsStandalone32", "WindowsStandalone64"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": ["GAMECORE_STEAM"],
+  "versionDefines": [
+    { "name": "com.rlabrecque.steamworks.net", "expression": "2025.165.0", "define": "GAMECORE_STEAM" }
+  ],
+  "noEngineReferences": false
+}
